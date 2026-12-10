@@ -1,0 +1,38 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hub-resolver-nested-http-task-pipeline
+spec:
+  workspaces:
+    - name: shared-workspace
+  tasks:
+    - name: child
+      workspaces:
+        - name: shared-workspace
+          workspace: shared-workspace
+      pipelineSpec:
+        workspaces:
+          - name: shared-workspace
+        tasks:
+          - name: leaf
+            taskRef:
+              resolver: hub
+              params:
+                - name: catalog
+                  value: tekton-catalog-tasks
+                - name: kind
+                  value: task
+                - name: name
+                  value: git-clone
+                - name: version
+                  value: "0.10.0"
+            workspaces:
+              - name: output
+                workspace: shared-workspace
+            params:
+              - name: url
+                value: https://github.com/kelseyhightower/nocode
+              - name: subdirectory
+                value: hub-nested-http
+              - name: deleteExisting
+                value: "true"
