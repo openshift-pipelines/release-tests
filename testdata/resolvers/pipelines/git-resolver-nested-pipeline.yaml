@@ -1,0 +1,19 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: git-resolver-nested-pipeline
+spec:
+  tasks:
+    - name: child
+      pipelineSpec:
+        tasks:
+          - name: leaf
+            taskSpec:
+              steps:
+                - name: echo
+                  image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+                  script: |
+                    #!/bin/sh
+                    set -eu
+                    printf 'PIP_GIT_NESTED_OK\n'
+                    printf 'PIP_GIT_NESTED_OK\n' >&2

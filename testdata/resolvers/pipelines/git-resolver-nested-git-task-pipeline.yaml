@@ -1,0 +1,21 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: git-resolver-nested-git-task-pipeline
+spec:
+  tasks:
+    - name: child
+      pipelineSpec:
+        tasks:
+          - name: leaf
+            taskRef:
+              resolver: git
+              params:
+                - name: name
+                  value: git-resolver-task
+                - name: url
+                  value: https://github.com/bharatmajjiga/release-tests
+                - name: revision
+                  value: pip-git-resolver-nested
+                - name: pathInRepo
+                  value: testdata/resolvers/tasks/git-resolver-task.yaml
