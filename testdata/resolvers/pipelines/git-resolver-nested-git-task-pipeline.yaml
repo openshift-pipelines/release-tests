@@ -14,7 +14,7 @@ spec:
                 - name: name
                   value: git-resolver-task
                 - name: url
-                  value: https://github.com/bharatmajjiga/release-tests
+                  value: https://github.com/openshift-pipelines/release-tests
                 - name: revision
                   value: pip-git-resolver-nested
                 - name: pathInRepo
