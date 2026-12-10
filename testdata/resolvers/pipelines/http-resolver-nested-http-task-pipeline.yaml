@@ -1,0 +1,15 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: http-resolver-nested-http-task-pipeline
+spec:
+  tasks:
+    - name: child
+      pipelineSpec:
+        tasks:
+          - name: leaf
+            taskRef:
+              resolver: http
+              params:
+                - name: url
+                  value: https://raw.githubusercontent.com/openshift-pipelines/release-tests/refs/heads/pip-git-resolver-nested/testdata/resolvers/tasks/git-resolver-task.yaml
